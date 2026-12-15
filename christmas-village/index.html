@@ -84,6 +84,8 @@ input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:
 .form{display:none;gap:8px;flex-wrap:wrap}
 .item.open .form{display:flex}
 .form input{flex:1 1 140px}
+.tot{flex:1 1 100%;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;min-height:36px;cursor:pointer}
+.tot input{flex:none;width:22px;height:22px;min-height:0;accent-color:#0d4a2c}
 .save{background:var(--g);color:#fff}
 .cancel{background:transparent;color:var(--mut)}
 .ok{color:var(--g);font-weight:800;font-size:14px}
@@ -131,10 +133,10 @@ function namesFor(id){
 }
 function render(){
  let done=0;
- $("sections").innerHTML=ITEMS.map(g=>`<section class="sec"><h2>${esc(g.s)} <small>${g.list.length} itens</small></h2><div class="list">${g.list.map(([id,name,qty,,full])=>{
-  const ns=namesFor(id); if(ns.length)done++;
+ $("sections").innerHTML=ITEMS.map(g=>`<section class="sec"><h2>${esc(g.s)} <small>${g.list.length} itens</small></h2><div class="list">${g.list.map(([id,name,qty,,fx])=>{
+  const ns=namesFor(id);const full=fx||claims.some(c=>c.item===id&&c.completo); if(ns.length)done++;
   const chips=ns.length?ns.map(x=>`<span class="chip${x.fixed?' fixed':''}">${esc(x.n)}${x.q?` <small>${esc(x.q)}</small>`:''}${x.id&&live?`<button type="button" data-del="${esc(x.id)}" aria-label="Remover ${esc(x.n)}">×</button>`:''}</span>`).join(''):`<span class="empty">Ainda sem responsável</span>`;
-  return `<article class="item${ns.length?' done':''}" id="it-${id}"><div class="top"><div><h3>${esc(name)}</h3><div class="qty">${esc(qty)}</div></div>${full?'<span class="full">✓ Já assinado</span>':`<button class="add" type="button" data-open="${id}">${g.k==='vol'?'Eu sirvo':'Eu levo'}</button>`}</div><div class="chips">${chips}</div><form class="form" data-form="${id}"><input name="n" placeholder="Seu nome" required aria-label="Seu nome"><input name="q" placeholder="${g.k==='vol'?'Observação (opcional)':'Quanto? ex.: 1 kg (opcional)'}" aria-label="Quantidade"><button class="save" type="submit">Salvar</button><button class="cancel" type="button" data-close="${id}">Cancelar</button></form></article>`;
+  return `<article class="item${ns.length?' done':''}" id="it-${id}"><div class="top"><div><h3>${esc(name)}</h3><div class="qty">${esc(qty)}</div></div>${full?'<span class="full">✓ Já assinado</span>':`<button class="add" type="button" data-open="${id}">${g.k==='vol'?'Eu sirvo':'Eu levo'}</button>`}</div><div class="chips">${chips}</div><form class="form" data-form="${id}"><input name="n" placeholder="Seu nome" required aria-label="Seu nome"><input name="q" placeholder="${g.k==='vol'?'Observação (opcional)':'Quanto? ex.: 1 kg (opcional)'}" aria-label="Quantidade">${g.k==='vol'?'':'<label class="tot"><input type="checkbox" name="t"> Vou levar a quantidade total</label>'}<button class="save" type="submit">Salvar</button><button class="cancel" type="button" data-close="${id}">Cancelar</button></form></article>`;
  }).join('')}</div></section>`).join('');
  const p=Math.round(done/ALL.length*100);
  $("pct").textContent=p+"%";$("ptxt").textContent=`dos itens já têm responsável (${done} de ${ALL.length})`;
@@ -168,13 +170,13 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("submit",async e=>{
  const f=e.target.closest("[data-form]");if(!f)return;e.preventDefault();
- const n=f.n.value.trim(),q=f.q.value.trim(),item=f.dataset.form;if(!n)return;
+ const n=f.n.value.trim(),q=f.q.value.trim(),item=f.dataset.form,completo=!!(f.t&&f.t.checked);if(!n)return;
  myName=n;try{localStorage.setItem("gc-nome",n)}catch(_){}
  if(live){
   try{
-   await db.add({item,name:n.slice(0,60),qty:q.slice(0,40)});
+   await db.add({item,name:n.slice(0,60),qty:q.slice(0,40),completo});
    if(document.activeElement)document.activeElement.blur();
-   claims.push({item,name:n,qty:q,_id:null});render();
+   claims.push({item,name:n,qty:q,completo,_id:null});render();
    status("Obrigado, "+n+"! Seu nome foi salvo na lista.");
   }catch(err){status("Não deu para salvar agora. Tente de novo em instantes.")}
  }else{
@@ -191,10 +193,10 @@ const SB="https://sbzymitksjcmjmfsytqh.supabase.co/rest/v1/gc_christmas_claims",
 const H={apikey:KEY,"Content-Type":"application/json"};
 async function load(){
  try{
-  const r=await fetch(SB+"?select=id,item,name,qty,created_at&order=created_at",{headers:H});
+  const r=await fetch(SB+"?select=id,item,name,qty,completo,created_at&order=created_at",{headers:H});
   if(!r.ok)throw 0;
   const rows=await r.json();live=true;
-  claims=rows.map(x=>({item:x.item,name:x.name,qty:x.qty,_id:null}));
+  claims=rows.map(x=>({item:x.item,name:x.name,qty:x.qty,completo:x.completo,_id:null}));
   if(document.activeElement&&document.activeElement.closest(".form"))return;
   render();if($("status").textContent.startsWith("Carregando"))status("");
  }catch(e){if(!live)status("Não foi possível carregar a lista agora. Recarregue a página em instantes.")}
