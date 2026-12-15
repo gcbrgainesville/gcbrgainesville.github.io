@@ -153,7 +153,7 @@ let rows=[],live=false;
 $("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" (só eu)"}</option>`).join("");
 try{const s=JSON.parse(localStorage.getItem("gc-natal")||"null");if(s){$("n").value=s.n||""}else $("n").value=localStorage.getItem("gc-nome")||""}catch(e){}
 
-function cat(t){for(const c of CATS)if(c[2].test(t))return c;return ["Outros","✨"]}
+function cat(t){const lt=t.toLowerCase();for(const c of CATS)if(lt.startsWith(c[0].toLowerCase()))return c;for(const c of CATS)if(c[2].test(t))return c;return ["Outros","✨"]}
 function render(){
  const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.filter(r=>r.amigo).length;
  $("nPes").textContent=pes;$("nAmi").textContent=ami;
@@ -181,11 +181,14 @@ async function load(){
   if($("status").textContent.startsWith("Não foi possível carregar"))status("");
  }catch(e){if(!live)status("Não foi possível carregar a lista agora. Recarregue a página em instantes.")}
 }
+$("l").addEventListener("input",()=>$("l").setCustomValidity(""));
 document.querySelector(".sug").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const l=$("l");l.value=b.dataset.s+": ";l.focus()});
 $("rsvp").addEventListener("submit",async e=>{
  e.preventDefault();
  const row={name:$("n").value.trim().slice(0,60),pessoas:+$("p").value||1,levar:$("l").value.trim().replace(/:\s*$/,"").slice(0,80),amigo:$("a").checked};
  if(!row.name||!row.levar)return;
+ const only=CATS.find(c=>c[0].toLowerCase()===row.levar.toLowerCase());
+ if(only){const l=$("l");l.value=only[0]+": ";l.setCustomValidity("Conte o que vai ser: ex. "+only[0]+": "+({"Prato principal":"lasanha","Acompanhamento":"salpicão","Salgado":"coxinhas","Sobremesa":"pudim","Bebida":"refrigerante 2 L","Descartáveis":"copos e pratos"}[only[0]]||"…"));l.reportValidity();l.focus();l.setSelectionRange(l.value.length,l.value.length);return}
  const btn=e.target.querySelector(".send");btn.disabled=true;
  try{
   const r=await fetch(SB,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(row)});
