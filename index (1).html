@@ -41,7 +41,9 @@ label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
 input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
 .it+.it{margin-top:8px}
 .more{margin-top:8px;min-height:38px;background:transparent;color:var(--ok);border:1.5px dashed var(--line);width:100%}
-.ac{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.hint{margin:0 0 4px;font-size:14px;color:var(--mut)}
+.ac+.ac{margin-top:8px}
+.ac{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 .ac label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
 .ac input[type=checkbox]{width:20px;height:20px;accent-color:var(--r)}
 .sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -98,11 +100,11 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
  <form class="box" id="rsvp">
   <h2>Confirme sua presença</h2>
   <p class="sub">Leva menos de um minuto. Seu nome aparece na lista abaixo.</p>
-  <label class="f" for="n">Seu nome</label>
-  <input type="text" id="n" name="n" required maxlength="60" autocomplete="name" placeholder="Ex.: Maria e João">
   <label class="f" for="p">Quantas pessoas, contando com você?</label>
   <select id="p" name="p"></select>
-  <div id="acomp"></div>
+  <label class="f" for="n">Nome de cada pessoa</label>
+  <p class="hint">Marque quem vai participar do amigo secreto 🎁 (presente de até US$ 10,00, sorteado na hora).</p>
+  <div id="acomp"><div class="ac"><input type="text" id="n" name="n" required maxlength="60" autocomplete="name" placeholder="Seu nome"><label><input type="checkbox" id="a" name="a"> Participa do amigo secreto 🎁</label></div></div>
   <label class="f" for="l">O que você vai levar para a ceia?</label>
   <div id="items"><input type="text" class="it" id="l" required maxlength="80" placeholder="Ex.: Sobremesa: pudim"></div>
   <button type="button" class="more" id="more">+ Adicionar outro item</button>
@@ -114,7 +116,6 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
    <button type="button" data-s="Bebida">Bebida</button>
    <button type="button" data-s="Descartáveis">Descartáveis</button>
   </div>
-  <label class="chk"><input type="checkbox" id="a" name="a"><span><strong><span id="aEu">Vou</span> participar do amigo secreto 🎁</strong><br>Levo um presente de até US$ 10,00, que será sorteado na hora.</span></label>
   <button class="send" type="submit">Confirmar presença</button>
  </form>
 
@@ -157,7 +158,7 @@ const CATS=[["Prato principal","🍗",/prato|principal|carne|frango|peru|chester
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let rows=[],live=false;
-$("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" (só eu)"}</option>`).join("");
+$("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" pessoa (só eu)"}</option>`).join("");
 try{const s=JSON.parse(localStorage.getItem("gc-natal")||"null");if(s){$("n").value=s.n||""}else $("n").value=localStorage.getItem("gc-nome")||""}catch(e){}
 
 function cat(t){const lt=t.toLowerCase();for(const c of CATS)if(lt.startsWith(c[0].toLowerCase()))return c;for(const c of CATS)if(c[2].test(t))return c;return ["Outros","✨"]}
@@ -166,10 +167,9 @@ const people=r=>[{n:r.name,amigo:!!r.amigo}].concat((Array.isArray(r.acomp)?r.ac
 const who=r=>{const ac=people(r).slice(1);const ns=[r.name,...ac.map(a=>a.n)];return ac.length?ns.slice(0,-1).join(", ")+" e "+ns.at(-1):r.name+(r.pessoas>1?` (+${r.pessoas-1})`:"")};
 const amiOf=r=>people(r).filter(x=>x.amigo);
 function renderAcomp(){
- const n=(+$("p").value||1)-1,box=$("acomp"),cur=[...box.querySelectorAll(".ac")];
- $("aEu").textContent=n?"Eu vou":"Vou";
+ const n=(+$("p").value||1)-1,box=$("acomp"),cur=[...box.querySelectorAll(".ac.extra")];
  while(cur.length>n)cur.pop().remove();
- for(let i=cur.length;i<n;i++){const d=document.createElement("div");d.className="ac";d.innerHTML=`<input type="text" class="acn" required maxlength="60" placeholder="Nome da ${i+2}ª pessoa" aria-label="Nome da ${i+2}ª pessoa"><label><input type="checkbox" class="aca"> Também participa do amigo secreto 🎁</label>`;box.append(d)}
+ for(let i=cur.length;i<n;i++){const d=document.createElement("div");d.className="ac extra";d.innerHTML=`<input type="text" class="acn" required maxlength="60" placeholder="Nome da ${i+2}ª pessoa" aria-label="Nome da ${i+2}ª pessoa"><label><input type="checkbox" class="aca"> Participa do amigo secreto 🎁</label>`;box.append(d)}
 }
 $("p").addEventListener("change",renderAcomp);
 function render(){
@@ -206,7 +206,7 @@ $("more").addEventListener("click",addIt);
 document.querySelector(".sug").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;let l=[...document.querySelectorAll(".it")].find(x=>!x.value.trim());if(!l)l=addIt();l.value=b.dataset.s+": ";l.focus()});
 $("rsvp").addEventListener("submit",async e=>{
  e.preventDefault();
- const row={name:$("n").value.trim().slice(0,60),pessoas:+$("p").value||1,levar:"",amigo:$("a").checked,acomp:[...document.querySelectorAll("#acomp .ac")].map(d=>({n:d.querySelector(".acn").value.trim().slice(0,60),amigo:d.querySelector(".aca").checked})).filter(a=>a.n)};
+ const row={name:$("n").value.trim().slice(0,60),pessoas:+$("p").value||1,levar:"",amigo:$("a").checked,acomp:[...document.querySelectorAll("#acomp .ac.extra")].map(d=>({n:d.querySelector(".acn").value.trim().slice(0,60),amigo:d.querySelector(".aca").checked})).filter(a=>a.n)};
  const its=[...document.querySelectorAll(".it")];
  for(const l of its){const v=l.value.trim().replace(/:\s*$/,"");
  const only=CATS.find(c=>c[0].toLowerCase()===v.toLowerCase());
