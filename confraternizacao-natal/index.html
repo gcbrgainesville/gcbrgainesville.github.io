@@ -39,6 +39,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .box p.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
 label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
 input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.it+.it{margin-top:8px}
+.more{margin-top:8px;min-height:38px;background:transparent;color:var(--ok);border:1.5px dashed var(--line);width:100%}
+.hint{margin:0 0 4px;font-size:14px;color:var(--mut)}
+.ac+.ac{margin-top:8px}
+.ac{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.ac label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.ac input[type=checkbox]{width:20px;height:20px;accent-color:var(--r)}
 .sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .sug button{min-height:34px;padding:0 12px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:14px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;padding:12px;border-radius:12px;background:var(--chip);cursor:pointer;font-size:15px}
@@ -93,12 +100,14 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
  <form class="box" id="rsvp">
   <h2>Confirme sua presença</h2>
   <p class="sub">Leva menos de um minuto. Seu nome aparece na lista abaixo.</p>
-  <label class="f" for="n">Seu nome</label>
-  <input type="text" id="n" name="n" required maxlength="60" autocomplete="name" placeholder="Ex.: Maria e João">
   <label class="f" for="p">Quantas pessoas, contando com você?</label>
   <select id="p" name="p"></select>
+  <label class="f" for="n">Nome de cada pessoa</label>
+  <p class="hint">Marque quem vai participar do amigo secreto 🎁 (presente de até US$ 10,00, sorteado na hora).</p>
+  <div id="acomp"><div class="ac"><input type="text" id="n" name="n" required maxlength="60" autocomplete="name" placeholder="Seu nome"><label><input type="checkbox" id="a" name="a"> Participa do amigo secreto 🎁</label></div></div>
   <label class="f" for="l">O que você vai levar para a ceia?</label>
-  <input type="text" id="l" name="l" required maxlength="80" placeholder="Ex.: Salpicão, refrigerante 2 L…">
+  <div id="items"><input type="text" class="it" id="l" required maxlength="80" placeholder="Ex.: Sobremesa: pudim"></div>
+  <button type="button" class="more" id="more">+ Adicionar outro item</button>
   <div class="sug" aria-label="Sugestões">
    <button type="button" data-s="Prato principal">Prato principal</button>
    <button type="button" data-s="Acompanhamento">Acompanhamento</button>
@@ -107,7 +116,6 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
    <button type="button" data-s="Bebida">Bebida</button>
    <button type="button" data-s="Descartáveis">Descartáveis</button>
   </div>
-  <label class="chk"><input type="checkbox" id="a" name="a"><span><strong>Vou participar do amigo secreto 🎁</strong><br>Levo um presente de até US$ 10,00, que será sorteado na hora.</span></label>
   <button class="send" type="submit">Confirmar presença</button>
  </form>
 
@@ -150,51 +158,67 @@ const CATS=[["Prato principal","🍗",/prato|principal|carne|frango|peru|chester
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let rows=[],live=false;
-$("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" (só eu)"}</option>`).join("");
+$("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" pessoa (só eu)"}</option>`).join("");
 try{const s=JSON.parse(localStorage.getItem("gc-natal")||"null");if(s){$("n").value=s.n||""}else $("n").value=localStorage.getItem("gc-nome")||""}catch(e){}
 
 function cat(t){const lt=t.toLowerCase();for(const c of CATS)if(lt.startsWith(c[0].toLowerCase()))return c;for(const c of CATS)if(c[2].test(t))return c;return ["Outros","✨"]}
+const parts=t=>String(t||"").split(" | ").map(x=>x.trim()).filter(Boolean);
+const people=r=>[{n:r.name,amigo:!!r.amigo}].concat((Array.isArray(r.acomp)?r.acomp:[]).map(a=>({n:String(a.n||""),amigo:!!a.amigo})).filter(a=>a.n));
+const who=r=>{const ac=people(r).slice(1);const ns=[r.name,...ac.map(a=>a.n)];return ac.length?ns.slice(0,-1).join(", ")+" e "+ns.at(-1):r.name+(r.pessoas>1?` (+${r.pessoas-1})`:"")};
+const amiOf=r=>people(r).filter(x=>x.amigo);
+function renderAcomp(){
+ const n=(+$("p").value||1)-1,box=$("acomp"),cur=[...box.querySelectorAll(".ac.extra")];
+ while(cur.length>n)cur.pop().remove();
+ for(let i=cur.length;i<n;i++){const d=document.createElement("div");d.className="ac extra";d.innerHTML=`<input type="text" class="acn" required maxlength="60" placeholder="Nome da ${i+2}ª pessoa" aria-label="Nome da ${i+2}ª pessoa"><label><input type="checkbox" class="aca"> Participa do amigo secreto 🎁</label>`;box.append(d)}
+}
+$("p").addEventListener("change",renderAcomp);
 function render(){
- const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.filter(r=>r.amigo).length;
+ const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.reduce((a,r)=>a+amiOf(r).length,0);
  $("nPes").textContent=pes;$("nAmi").textContent=ami;
  if(!rows.length){$("groups").innerHTML=`<p class="empty">${live?"Ninguém confirmou ainda. Seja o primeiro!":"Carregando…"}</p>`;}
  else{
-  const g={};for(const r of rows){const c=cat(r.levar);(g[c[0]]??={icon:c[1],l:[]}).l.push(r)}
+  const g={};for(const r of rows)for(const part of parts(r.levar)){const c=cat(part);(g[c[0]]??={icon:c[1],l:[]}).l.push({...r,levar:part})}
   const order=[...CATS.map(c=>c[0]),"Outros"].filter(k=>g[k]);
-  $("groups").innerHTML=order.map(k=>`<div class="grp"><h3>${g[k].icon} ${k} <small>(${g[k].l.length})</small></h3><div class="chips">${g[k].l.map(r=>`<span class="chip">${esc(r.name)}${r.pessoas>1?` <small>+${r.pessoas-1}</small>`:""}${r.amigo?" 🎁":""} <small>· ${esc(r.levar)}</small></span>`).join("")}</div></div>`).join("");
+  $("groups").innerHTML=order.map(k=>`<div class="grp"><h3>${g[k].icon} ${k} <small>(${g[k].l.length})</small></h3><div class="chips">${g[k].l.map(r=>`<span class="chip">${esc(who(r))}${amiOf(r).length?" 🎁":""} <small>· ${esc(r.levar)}</small></span>`).join("")}</div></div>`).join("");
  }
  $("waLink").href="https://wa.me/?text="+encodeURIComponent(waText());
  renderAmi();
 }
 function waText(){
  let t="🎄 Confraternização de Natal – GC Brasileiro\n📅 Sexta, 18/12 · 🕢 19h30\n\n";
- rows.forEach((r,i)=>{t+=`${i+1}. ${r.name}${r.pessoas>1?` (+${r.pessoas-1})`:""} – ${r.levar}${r.amigo?" 🎁":""}\n`});
+ rows.forEach((r,i)=>{t+=`${i+1}. ${who(r)} – ${parts(r.levar).join(", ")}${amiOf(r).length?" 🎁×"+amiOf(r).length:""}\n`});
  const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0);
- t+=`\n👥 ${pes} pessoas · 🎁 ${rows.filter(r=>r.amigo).length} no amigo secreto (presente até US$ 10)\n\nConfirme sua presença e diga o que vai levar:\nhttps://gcbrgainesville.github.io/confraternizacao-natal/`;
+ t+=`\n👥 ${pes} pessoas · 🎁 ${rows.reduce((a,r)=>a+amiOf(r).length,0)} no amigo secreto (presente até US$ 10)\n\nConfirme sua presença e diga o que vai levar:\nhttps://gcbrgainesville.github.io/confraternizacao-natal/`;
  return t;
 }
 function status(m){$("status").textContent=m}
 async function load(){
  try{
-  const r=await fetch(SB+"?select=name,pessoas,levar,amigo,created_at&order=created_at",{headers:H});
+  const r=await fetch(SB+"?select=name,pessoas,levar,amigo,acomp,created_at&order=created_at",{headers:H});
   if(!r.ok)throw 0;rows=await r.json();live=true;render();
   if($("status").textContent.startsWith("Não foi possível carregar"))status("");
  }catch(e){if(!live)status("Não foi possível carregar a lista agora. Recarregue a página em instantes.")}
 }
-$("l").addEventListener("input",()=>$("l").setCustomValidity(""));
-document.querySelector(".sug").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const l=$("l");l.value=b.dataset.s+": ";l.focus()});
+$("items").addEventListener("input",e=>e.target.setCustomValidity(""));
+let lastIt=$("l");$("items").addEventListener("focusin",e=>{if(e.target.classList.contains("it"))lastIt=e.target});
+function addIt(){const i=document.createElement("input");i.type="text";i.className="it";i.maxLength=80;i.placeholder="Outro item (opcional)";i.setAttribute("aria-label","Outro item");$("items").append(i);i.focus();return i}
+$("more").addEventListener("click",addIt);
+document.querySelector(".sug").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;let l=[...document.querySelectorAll(".it")].find(x=>!x.value.trim());if(!l)l=addIt();l.value=b.dataset.s+": ";l.focus()});
 $("rsvp").addEventListener("submit",async e=>{
  e.preventDefault();
- const row={name:$("n").value.trim().slice(0,60),pessoas:+$("p").value||1,levar:$("l").value.trim().replace(/:\s*$/,"").slice(0,80),amigo:$("a").checked};
+ const row={name:$("n").value.trim().slice(0,60),pessoas:+$("p").value||1,levar:"",amigo:$("a").checked,acomp:[...document.querySelectorAll("#acomp .ac.extra")].map(d=>({n:d.querySelector(".acn").value.trim().slice(0,60),amigo:d.querySelector(".aca").checked})).filter(a=>a.n)};
+ const its=[...document.querySelectorAll(".it")];
+ for(const l of its){const v=l.value.trim().replace(/:\s*$/,"");
+ const only=CATS.find(c=>c[0].toLowerCase()===v.toLowerCase());
+ if(only){l.value=only[0]+": ";l.setCustomValidity("Conte o que vai ser: ex. "+only[0]+": "+({"Prato principal":"lasanha","Acompanhamento":"salpicão","Salgado":"coxinhas","Sobremesa":"pudim","Bebida":"refrigerante 2 L","Descartáveis":"copos e pratos"}[only[0]]||"…"));l.reportValidity();l.focus();l.setSelectionRange(l.value.length,l.value.length);return}}
+ row.levar=its.map(l=>l.value.trim().replace(/:\s*$/,"").replace(/\s*\|\s*/g," / ")).filter(Boolean).join(" | ").slice(0,400);
  if(!row.name||!row.levar)return;
- const only=CATS.find(c=>c[0].toLowerCase()===row.levar.toLowerCase());
- if(only){const l=$("l");l.value=only[0]+": ";l.setCustomValidity("Conte o que vai ser: ex. "+only[0]+": "+({"Prato principal":"lasanha","Acompanhamento":"salpicão","Salgado":"coxinhas","Sobremesa":"pudim","Bebida":"refrigerante 2 L","Descartáveis":"copos e pratos"}[only[0]]||"…"));l.reportValidity();l.focus();l.setSelectionRange(l.value.length,l.value.length);return}
  const btn=e.target.querySelector(".send");btn.disabled=true;
  try{
   const r=await fetch(SB,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(row)});
   if(!r.ok)throw 0;
   try{localStorage.setItem("gc-natal",JSON.stringify({n:row.name}));localStorage.setItem("gc-nome",row.name)}catch(_){}
-  rows.push(row);render();e.target.reset();$("n").value=row.name;
+  rows.push(row);render();e.target.reset();renderAcomp();document.querySelectorAll(".it:not(#l)").forEach(x=>x.remove());lastIt=$("l");$("n").value=row.name;
   status(`Obrigado, ${row.name}! Sua presença está confirmada. 🎄`);
   $("lt").scrollIntoView({behavior:"smooth"});
  }catch(err){status("Não deu para salvar agora. Tente de novo em instantes.")}
@@ -203,13 +227,13 @@ $("rsvp").addEventListener("submit",async e=>{
 $("waBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(waText());status("Lista copiada.")}catch(e){status("Não consegui copiar. Use “enviar no WhatsApp”.")}});
 
 function amiNames(){
- const fromList=rows.filter(r=>r.amigo).map(r=>r.name.trim());
+ const fromList=rows.flatMap(amiOf).map(x=>x.n.trim());
  const extra=$("extra").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
  const seen=new Set(),out=[];for(const n of fromList.concat(extra)){const k=n.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(n)}}return out;
 }
 function renderAmi(){
- const a=rows.filter(r=>r.amigo);$("amiN").textContent=a.length;
- $("amiList").innerHTML=a.length?a.map(r=>`<span class="chip">${esc(r.name)}</span>`).join(""):'<span class="empty" style="color:#f6dcc0">Ninguém ainda.</span>';
+ const a=rows.flatMap(amiOf);$("amiN").textContent=a.length;
+ $("amiList").innerHTML=a.length?a.map(x=>`<span class="chip">${esc(x.n)}</span>`).join(""):'<span class="empty" style="color:#f6dcc0">Ninguém ainda.</span>';
 }
 let draw=null;try{draw=JSON.parse(localStorage.getItem("gc-natal-sorteio")||"null")}catch(e){}
 function showDraw(){

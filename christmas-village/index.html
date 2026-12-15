@@ -79,6 +79,8 @@ input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:
 .qty{color:var(--mut);font-size:14px;margin-top:3px}
 .add{background:var(--y);color:#1d1a00;flex:none}
 .full{flex:none;background:var(--g);color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+.fullw{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.also{min-height:32px;padding:0 10px;background:transparent;color:var(--mut);font-size:13px;text-decoration:underline}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:4px 4px 4px 12px;font-weight:700;font-size:15px}
 .chip.fixed{padding-right:12px}
@@ -140,7 +142,7 @@ function render(){
  $("sections").innerHTML=ITEMS.map(g=>`<section class="sec"><h2>${esc(g.s)} <small>${g.list.length} itens</small></h2><div class="list">${g.list.map(([id,name,qty,,fx])=>{
   const ns=namesFor(id);const full=fx||claims.some(c=>c.item===id&&c.completo); if(ns.length)done++;
   const chips=ns.length?ns.map(x=>`<span class="chip${x.fixed?' fixed':''}">${esc(x.n)}${x.q?` <small>${esc(x.q)}</small>`:''}${x.id&&live?`<button type="button" data-del="${esc(x.id)}" aria-label="Remover ${esc(x.n)}">×</button>`:''}</span>`).join(''):`<span class="empty">Ainda sem responsável</span>`;
-  return `<article class="item${ns.length?' done':''}" id="it-${id}"><div class="top"><div><h3>${esc(name)}</h3><div class="qty">${esc(qty)}</div></div>${full?'<span class="full">✓ Já assinado</span>':`<button class="add" type="button" data-open="${id}">${g.k==='vol'?'Eu sirvo':'Eu levo'}</button>`}</div><div class="chips">${chips}</div><form class="form" data-form="${id}"><input name="n" placeholder="Seu nome" required aria-label="Seu nome"><input name="q" placeholder="${g.k==='vol'?'Observação (opcional)':'Quanto? ex.: 1 kg (opcional)'}" aria-label="Quantidade">${g.k==='vol'?'':'<label class="tot"><input type="checkbox" name="t"> Vou levar a quantidade total</label>'}<button class="save" type="submit">Salvar</button><button class="cancel" type="button" data-close="${id}">Cancelar</button></form></article>`;
+  return `<article class="item${ns.length?' done':''}" id="it-${id}"><div class="top"><div><h3>${esc(name)}</h3><div class="qty">${esc(qty)}</div></div>${full?`<div class="fullw"><span class="full">✓ Já assinado</span><button class="also" type="button" data-open="${id}">+ também levo</button></div>`:`<button class="add" type="button" data-open="${id}">${g.k==='vol'?'Eu sirvo':'Eu levo'}</button>`}</div><div class="chips">${chips}</div><form class="form" data-form="${id}"><input name="n" placeholder="Seu nome" required aria-label="Seu nome"><input name="q" placeholder="${g.k==='vol'?'Observação (opcional)':'Quanto? ex.: 1 kg (opcional)'}" aria-label="Quantidade">${g.k==='vol'?'':'<label class="tot"><input type="checkbox" name="t"> Vou levar a quantidade total</label>'}<button class="save" type="submit">Salvar</button><button class="cancel" type="button" data-close="${id}">Cancelar</button></form></article>`;
  }).join('')}</div></section>`).join('');
  const p=Math.round(done/ALL.length*100);
  $("pct").textContent=p+"%";$("ptxt").textContent=`dos itens já têm responsável (${done} de ${ALL.length})`;
