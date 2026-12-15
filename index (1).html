@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confraternização de Natal – GC Brasileiro</title>
+<meta name="description" content="Confraternização de Natal do GC Brasileiro: sexta-feira, 18/12, às 19h30. Confirme sua presença, diga o que vai levar para a ceia e se vai participar do amigo secreto.">
+<meta property="og:title" content="Confraternização de Natal – GC Brasileiro">
+<meta property="og:description" content="Sexta, 18/12, 19h30. Confirme sua presença e diga o que vai levar para a ceia!">
+<meta property="og:image" content="https://gcbrgainesville.github.io/confraternizacao-natal/flyer.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#0c1d14);--ink:light-dark(#152018,#f3f1e6);--mut:light-dark(#5b6a5f,#a9b8ad);--card:light-dark(#fff,#13291d);--line:light-dark(#e6e1cf,#24402f);--g:#0d4a2c;--y:#f6c400;--r:#b3141f;--chip:light-dark(#fff4c2,#3a3410);--ok:light-dark(#0d4a2c,#4fc488)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--g);color:#fff8e1;position:relative;padding:20px 0 32px}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:linear-gradient(90deg,var(--r) 0 33%,var(--y) 33% 66%,var(--r) 66%)}
+.flyer{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:block}
+.when{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 14px}
+.when span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(0,0,0,.25);border-radius:16px;padding:12px 16px}
+.stat b{font:900 30px Montserrat,sans-serif;color:var(--y);display:block}
+.stat span{font-size:14px;color:#e6e0c6}
+
+.status{margin:22px 0 0;padding:12px 16px;border-radius:12px;background:var(--chip);border:1px solid var(--line);font-size:15px}
+.status:empty{display:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:24px 0}
+.box h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.box p.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+label.f{display:block;font-weight:700;font-size:15px;margin:12px 0 6px}
+input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.it+.it{margin-top:8px}
+.more{margin-top:8px;min-height:38px;background:transparent;color:var(--ok);border:1.5px dashed var(--line);width:100%}
+.sug{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sug button{min-height:34px;padding:0 12px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;padding:12px;border-radius:12px;background:var(--chip);cursor:pointer;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--r)}
+.send{width:100%;margin-top:16px;background:var(--r);color:#fff;font-size:17px;min-height:50px}
+
+.list h2{font-size:24px;font-weight:800;margin:30px 0 10px}
+.grp{margin:16px 0}
+.grp h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.grp h3 small{font:400 14px "Nunito Sans",sans-serif;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
+.chip small{font-weight:400;color:var(--mut)}
+.empty{color:var(--mut);font-style:italic}
+
+.ami{background:linear-gradient(160deg,#7a0f17,#b3141f);color:#fff8e1;border:0}
+.ami h2{color:#fff}.ami p.sub{color:#f6dcc0}
+.rules{margin:0 0 14px;padding-left:20px;font-size:15px}.rules li{margin:4px 0}
+.ami .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.ami label.f{color:#fff}
+.ami textarea{width:100%;min-height:70px;border-radius:10px;border:0;padding:10px 12px;font:inherit;font-size:16px}
+.draw{width:100%;margin-top:12px;background:var(--y);color:#1d1a00;font-size:17px;min-height:50px}
+.res{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.res li{display:flex;align-items:center;gap:12px;background:#fff8e1;color:#152018;border-radius:12px;padding:8px 12px;font-weight:700;font-size:17px;animation:pop .35s both}
+.res li b{font:900 22px Montserrat,sans-serif;background:var(--g);color:var(--y);border-radius:10px;min-width:44px;text-align:center;padding:2px 6px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.ami .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ami .row button{flex:1 1 140px;background:rgba(255,255,255,.16);color:#fff}
+
+.foot{border-top:1px solid var(--line);margin:36px 0 0;padding:20px 0 40px;color:var(--mut);font-size:15px}
+.foot a.home{color:var(--ok);font-weight:700}
+.org{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:12px;opacity:.55}
+.org button,.org a{min-height:32px;padding:0 6px;background:transparent;color:var(--mut);font:inherit;text-decoration:underline}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <h1 class="sr">Confraternização de Natal – GC Brasileiro</h1>
+  <img class="flyer" src="flyer.jpg" width="900" height="985" alt="Flyer da Confraternização de Natal do GC Brasileiro: sexta-feira, 18 de dezembro, 19h30. Comunhão, ceia e amigo secreto com presente de até US$ 10,00.">
+  <div class="when"><span>Sexta, 18/12</span><span>19h30</span><span>Ceia + amigo secreto</span></div>
+  <div class="stats" aria-live="polite">
+   <div class="stat"><b id="nPes">0</b><span>pessoas confirmadas</span></div>
+   <div class="stat"><b id="nAmi">0</b><span>no amigo secreto</span></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="status" id="status" role="status"></div>
+
+ <form class="box" id="rsvp">
+  <h2>Confirme sua presença</h2>
+  <p class="sub">Leva menos de um minuto. Seu nome aparece na lista abaixo.</p>
+  <label class="f" for="n">Seu nome</label>
+  <input type="text" id="n" name="n" required maxlength="60" autocomplete="name" placeholder="Ex.: Maria e João">
+  <label class="f" for="p">Quantas pessoas, contando com você?</label>
+  <select id="p" name="p"></select>
+  <label class="f" for="l">O que você vai levar para a ceia?</label>
+  <div id="items"><input type="text" class="it" id="l" required maxlength="80" placeholder="Ex.: Sobremesa: pudim"></div>
+  <button type="button" class="more" id="more">+ Adicionar outro item</button>
+  <div class="sug" aria-label="Sugestões">
+   <button type="button" data-s="Prato principal">Prato principal</button>
+   <button type="button" data-s="Acompanhamento">Acompanhamento</button>
+   <button type="button" data-s="Salgado">Salgado</button>
+   <button type="button" data-s="Sobremesa">Sobremesa</button>
+   <button type="button" data-s="Bebida">Bebida</button>
+   <button type="button" data-s="Descartáveis">Descartáveis</button>
+  </div>
+  <label class="chk"><input type="checkbox" id="a" name="a"><span><strong>Vou participar do amigo secreto 🎁</strong><br>Levo um presente de até US$ 10,00, que será sorteado na hora.</span></label>
+  <button class="send" type="submit">Confirmar presença</button>
+ </form>
+
+
+ <section class="box ami" aria-labelledby="at">
+  <h2 id="at">🎁 Amigo secreto</h2>
+  <p class="sub">Presente de até US$ 10,00. Para participar, marque a caixinha ao confirmar presença.</p>
+  <p style="margin:0 0 6px;font-weight:700">Como funciona:</p>
+  <ol class="rules">
+   <li>Cada participante recebe um número no sorteio.</li>
+   <li>Na ordem dos números, cada um escolhe um presente da mesa e abre.</li>
+   <li>Na sua vez, você pode pegar um presente novo <strong>ou</strong> "roubar" um presente de quem já escolheu. Quem foi roubado escolhe outro.</li>
+  </ol>
+  <h3 style="font-size:16px;margin:16px 0 8px">Participantes (<span id="amiN">0</span>)</h3>
+  <div class="chips" id="amiList"><span class="empty" style="color:#f6dcc0">Ninguém ainda.</span></div>
+  <label class="f" for="extra">Mais alguém no dia? (um nome por linha, opcional)</label>
+  <textarea id="extra" placeholder="Ex.: Pedro"></textarea>
+  <button class="draw" type="button" id="drawBtn">🎲 Sortear números</button>
+  <ol class="res" id="res" aria-live="polite"></ol>
+  <div class="row" id="resAct" hidden><button type="button" id="resCopy">Copiar resultado</button><button type="button" id="resWa">Enviar no WhatsApp</button></div>
+ </section>
+
+ <section class="list" aria-labelledby="lt">
+  <h2 id="lt">Quem vai e o que leva</h2>
+  <div id="groups"><p class="empty">Carregando…</p></div>
+ </section>
+
+ <footer class="foot">
+  <p>Nosso encontro do GC será uma especial confraternização de Natal, com comunhão, ceia e muita alegria! 🎄</p>
+  <p><a class="home" href="../">← Outros eventos do GC</a></p>
+  <div class="org"><span>Organização:</span><button id="waBtn" type="button">copiar lista</button><a id="waLink" href="https://wa.me/">enviar no WhatsApp</a></div>
+ </footer>
+</main>
+
+<script>
+{
+const SB="https://sbzymitksjcmjmfsytqh.supabase.co/rest/v1/gc_natal_rsvp",KEY="sb_publishable_eKknvOpxddzdb_RzdlFogw_RpxUYKX9";
+const H={apikey:KEY,"Content-Type":"application/json"};
+const CATS=[["Prato principal","🍗",/prato|principal|carne|frango|peru|chester|lombo|pernil|lasanha|bacalhau|tender/i],["Acompanhamento","🥗",/acompanha|arroz|farofa|salpic|salada|maionese|batata|pur[eê]/i],["Salgado","🥟",/salgad|coxinha|empad|p[aã]o|torta salgada|pastel|quiche/i],["Sobremesa","🍰",/sobremesa|doce|bolo|pudim|torta|brigadeiro|pav[eê]|mousse|panetone|chocotone|sorvete/i],["Bebida","🥤",/bebida|refri|suco|guaran|[aá]gua|coca|ch[aá]|caf[eé]/i],["Descartáveis","🥄",/descart|prato|copo|garf|guardanapo|talher/i]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let rows=[],live=false;
+$("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" (só eu)"}</option>`).join("");
+try{const s=JSON.parse(localStorage.getItem("gc-natal")||"null");if(s){$("n").value=s.n||""}else $("n").value=localStorage.getItem("gc-nome")||""}catch(e){}
+
+function cat(t){const lt=t.toLowerCase();for(const c of CATS)if(lt.startsWith(c[0].toLowerCase()))return c;for(const c of CATS)if(c[2].test(t))return c;return ["Outros","✨"]}
+const parts=t=>String(t||"").split(" | ").map(x=>x.trim()).filter(Boolean);
+function render(){
+ const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.filter(r=>r.amigo).length;
+ $("nPes").textContent=pes;$("nAmi").textContent=ami;
+ if(!rows.length){$("groups").innerHTML=`<p class="empty">${live?"Ninguém confirmou ainda. Seja o primeiro!":"Carregando…"}</p>`;}
+ else{
+  const g={};for(const r of rows)for(const part of parts(r.levar)){const c=cat(part);(g[c[0]]??={icon:c[1],l:[]}).l.push({...r,levar:part})}
+  const order=[...CATS.map(c=>c[0]),"Outros"].filter(k=>g[k]);
+  $("groups").innerHTML=order.map(k=>`<div class="grp"><h3>${g[k].icon} ${k} <small>(${g[k].l.length})</small></h3><div class="chips">${g[k].l.map(r=>`<span class="chip">${esc(r.name)}${r.pessoas>1?` <small>+${r.pessoas-1}</small>`:""}${r.amigo?" 🎁":""} <small>· ${esc(r.levar)}</small></span>`).join("")}</div></div>`).join("");
+ }
+ $("waLink").href="https://wa.me/?text="+encodeURIComponent(waText());
+ renderAmi();
+}
+function waText(){
+ let t="🎄 Confraternização de Natal – GC Brasileiro\n📅 Sexta, 18/12 · 🕢 19h30\n\n";
+ rows.forEach((r,i)=>{t+=`${i+1}. ${r.name}${r.pessoas>1?` (+${r.pessoas-1})`:""} – ${parts(r.levar).join(", ")}${r.amigo?" 🎁":""}\n`});
+ const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0);
+ t+=`\n👥 ${pes} pessoas · 🎁 ${rows.filter(r=>r.amigo).length} no amigo secreto (presente até US$ 10)\n\nConfirme sua presença e diga o que vai levar:\nhttps://gcbrgainesville.github.io/confraternizacao-natal/`;
+ return t;
+}
+function status(m){$("status").textContent=m}
+async function load(){
+ try{
+  const r=await fetch(SB+"?select=name,pessoas,levar,amigo,created_at&order=created_at",{headers:H});
+  if(!r.ok)throw 0;rows=await r.json();live=true;render();
+  if($("status").textContent.startsWith("Não foi possível carregar"))status("");
+ }catch(e){if(!live)status("Não foi possível carregar a lista agora. Recarregue a página em instantes.")}
+}
+$("items").addEventListener("input",e=>e.target.setCustomValidity(""));
+let lastIt=$("l");$("items").addEventListener("focusin",e=>{if(e.target.classList.contains("it"))lastIt=e.target});
+function addIt(){const i=document.createElement("input");i.type="text";i.className="it";i.maxLength=80;i.placeholder="Outro item (opcional)";i.setAttribute("aria-label","Outro item");$("items").append(i);i.focus();return i}
+$("more").addEventListener("click",addIt);
+document.querySelector(".sug").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;let l=[...document.querySelectorAll(".it")].find(x=>!x.value.trim());if(!l)l=addIt();l.value=b.dataset.s+": ";l.focus()});
+$("rsvp").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const row={name:$("n").value.trim().slice(0,60),pessoas:+$("p").value||1,levar:"",amigo:$("a").checked};
+ const its=[...document.querySelectorAll(".it")];
+ for(const l of its){const v=l.value.trim().replace(/:\s*$/,"");
+ const only=CATS.find(c=>c[0].toLowerCase()===v.toLowerCase());
+ if(only){l.value=only[0]+": ";l.setCustomValidity("Conte o que vai ser: ex. "+only[0]+": "+({"Prato principal":"lasanha","Acompanhamento":"salpicão","Salgado":"coxinhas","Sobremesa":"pudim","Bebida":"refrigerante 2 L","Descartáveis":"copos e pratos"}[only[0]]||"…"));l.reportValidity();l.focus();l.setSelectionRange(l.value.length,l.value.length);return}}
+ row.levar=its.map(l=>l.value.trim().replace(/:\s*$/,"").replace(/\s*\|\s*/g," / ")).filter(Boolean).join(" | ").slice(0,400);
+ if(!row.name||!row.levar)return;
+ const btn=e.target.querySelector(".send");btn.disabled=true;
+ try{
+  const r=await fetch(SB,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(row)});
+  if(!r.ok)throw 0;
+  try{localStorage.setItem("gc-natal",JSON.stringify({n:row.name}));localStorage.setItem("gc-nome",row.name)}catch(_){}
+  rows.push(row);render();e.target.reset();document.querySelectorAll(".it:not(#l)").forEach(x=>x.remove());lastIt=$("l");$("n").value=row.name;
+  status(`Obrigado, ${row.name}! Sua presença está confirmada. 🎄`);
+  $("lt").scrollIntoView({behavior:"smooth"});
+ }catch(err){status("Não deu para salvar agora. Tente de novo em instantes.")}
+ btn.disabled=false;
+});
+$("waBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(waText());status("Lista copiada.")}catch(e){status("Não consegui copiar. Use “enviar no WhatsApp”.")}});
+
+function amiNames(){
+ const fromList=rows.filter(r=>r.amigo).map(r=>r.name.trim());
+ const extra=$("extra").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ const seen=new Set(),out=[];for(const n of fromList.concat(extra)){const k=n.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(n)}}return out;
+}
+function renderAmi(){
+ const a=rows.filter(r=>r.amigo);$("amiN").textContent=a.length;
+ $("amiList").innerHTML=a.length?a.map(r=>`<span class="chip">${esc(r.name)}</span>`).join(""):'<span class="empty" style="color:#f6dcc0">Ninguém ainda.</span>';
+}
+let draw=null;try{draw=JSON.parse(localStorage.getItem("gc-natal-sorteio")||"null")}catch(e){}
+function showDraw(){
+ if(!draw){$("res").innerHTML="";$("resAct").hidden=true;return}
+ $("res").innerHTML=draw.map((n,i)=>`<li style="animation-delay:${i*.08}s"><b>${i+1}</b>${esc(n)}</li>`).join("");$("resAct").hidden=false;
+}
+function drawText(){return "🎁 Amigo secreto – ordem do sorteio\n\n"+draw.map((n,i)=>`${i+1}. ${n}`).join("\n")+"\n\nNa sua vez: pegue um presente novo ou roube de quem já escolheu! 😄"}
+$("drawBtn").addEventListener("click",()=>{
+ const names=amiNames();
+ if(names.length<2){status("Precisa de pelo menos 2 participantes para sortear.");return}
+ if(draw&&$("drawBtn").dataset.sure!=="1"){$("drawBtn").dataset.sure="1";$("drawBtn").textContent="Sortear de novo? Toque mais uma vez";setTimeout(()=>{$("drawBtn").dataset.sure="";$("drawBtn").textContent="🎲 Sortear números"},4000);return}
+ $("drawBtn").dataset.sure="";$("drawBtn").textContent="🎲 Sortear números";
+ const a=names.slice(),u=new Uint32Array(1);
+ for(let i=a.length-1;i>0;i--){crypto.getRandomValues(u);const j=u[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}
+ draw=a;try{localStorage.setItem("gc-natal-sorteio",JSON.stringify(a))}catch(e){}
+ showDraw();
+});
+$("resCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(drawText());status("Resultado copiado.")}catch(e){status("Não consegui copiar.")}});
+$("resWa").addEventListener("click",()=>{location.href="https://wa.me/?text="+encodeURIComponent(drawText())});
+showDraw();
+render();load();setInterval(load,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
