@@ -184,7 +184,7 @@ function renderAcomp(){
 }
 $("p").addEventListener("change",renderAcomp);
 function render(){
- const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.reduce((a,r)=>a+amiOf(r).length,0);
+ const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.reduce((a,r)=>a+amiOf(r).filter(x=>!(ORG&&excl.has(x.n.trim().toLowerCase()))).length,0);
  $("nPes").textContent=pes;$("nAmi").textContent=ami;
  if(!rows.length){$("groups").innerHTML=`<p class="empty">${live?"Ninguém confirmou ainda. Seja o primeiro!":"Carregando…"}</p>`;}
  else{
@@ -271,7 +271,7 @@ showDraw();
 $("resCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(drawText());status("Resultado copiado.")}catch(e){status("Não consegui copiar.")}});
 $("resWa").addEventListener("click",()=>{location.href="https://wa.me/?text="+encodeURIComponent(drawText())});
 if(ORG){$("orgDraw").hidden=false;$("pubnote").hidden=true;$("orgHint").hidden=false;
- $("amiList").addEventListener("click",e=>{const b=e.target.closest(".tog");if(!b)return;const k=b.dataset.k;excl.has(k)?excl.delete(k):excl.add(k);saveExcl();renderAmi()});
+ $("amiList").addEventListener("click",e=>{const b=e.target.closest(".tog");if(!b)return;const k=b.dataset.k;excl.has(k)?excl.delete(k):excl.add(k);saveExcl();render()});
  try{$("extra").value=localStorage.getItem("gc-natal-extra")||""}catch(e){}
  $("extra").addEventListener("input",()=>{try{localStorage.setItem("gc-natal-extra",$("extra").value)}catch(e){}});
  renderAmi();}
