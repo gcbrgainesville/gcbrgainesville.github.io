@@ -72,6 +72,9 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
 .res li{display:flex;align-items:center;gap:12px;background:#fff8e1;color:#152018;border-radius:12px;padding:8px 12px;font-weight:700;font-size:17px;animation:pop .35s both}
 .res li b{font:900 22px Montserrat,sans-serif;background:var(--g);color:var(--y);border-radius:10px;min-width:44px;text-align:center;padding:2px 6px}
 @keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.tog{min-height:36px;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
+.tog.off{opacity:.55;text-decoration:line-through}
+.orghint{margin:6px 0 0;font-size:14px;color:#f6dcc0}
 .pubnote{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px}
 .ami .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ami .row button{flex:1 1 140px;background:rgba(255,255,255,.16);color:#fff}
@@ -105,7 +108,7 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
   <select id="p" name="p"></select>
   <label class="f" for="n">Nome de cada pessoa</label>
   <p class="hint">Marque quem vai participar do amigo secreto 🎁 (presente de até US$ 10,00, sorteado na hora).</p>
-  <div id="acomp"><div class="ac"><input type="text" id="n" name="n" required maxlength="60" autocomplete="name" placeholder="Seu nome"><label><input type="checkbox" id="a" name="a"> Participa do amigo secreto 🎁</label></div></div>
+  <div id="acomp"><div class="ac"><input type="text" id="n" name="n" required maxlength="60" autocomplete="name" placeholder="Seu nome"><label><input type="checkbox" id="a" name="a"> Participa do amigo secreto 🎁 (adultos)</label></div></div>
   <label class="f" for="l">O que você vai levar para a ceia?</label>
   <div id="items"><input type="text" class="it" id="l" required maxlength="80" placeholder="Ex.: Sobremesa: pudim"></div>
   <button type="button" class="more" id="more">+ Adicionar outro item</button>
@@ -123,7 +126,7 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
 
  <section class="box ami" aria-labelledby="at">
   <h2 id="at">🎁 Amigo secreto</h2>
-  <p class="sub">Presente de até US$ 10,00. Para participar, marque a caixinha ao confirmar presença.</p>
+  <p class="sub">Só para adultos (as crianças terão um momento separado). Presente de até US$ 10,00. Para participar, marque a caixinha ao confirmar presença.</p>
   <p style="margin:0 0 6px;font-weight:700">Como funciona:</p>
   <ol class="rules">
    <li>Cada participante recebe um número no sorteio.</li>
@@ -131,7 +134,8 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
    <li>Na sua vez, você pode pegar um presente novo <strong>ou</strong> "roubar" um presente de quem já escolheu. Quem foi roubado escolhe outro.</li>
   </ol>
   <h3 style="font-size:16px;margin:16px 0 8px">Participantes (<span id="amiN">0</span>)</h3>
-  <div class="chips" id="amiList"><span class="empty" style="color:#f6dcc0">Ninguém ainda.</span></div>
+  <p class="orghint" id="orgHint" hidden>Toque num nome para tirar ou colocar de volta no sorteio. Quem está riscado não entra.</p>
+  <div class="chips" id="amiList" style="margin-top:8px"><span class="empty" style="color:#f6dcc0">Ninguém ainda.</span></div>
   <p class="pubnote" id="pubnote">O sorteio dos números será feito na hora, na sexta. Para entrar, confirme sua presença acima e marque a caixinha do amigo secreto.</p>
   <div id="orgDraw" hidden>
   <label class="f" for="extra">Mais alguém no dia? (um nome por linha, opcional)</label>
@@ -162,6 +166,9 @@ const CATS=[["Prato principal","🍗",/prato|principal|carne|frango|peru|chester
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let rows=[],live=false;
+const ORG=/[?&]org\b/.test(location.search);
+let excl=new Set();try{excl=new Set(JSON.parse(localStorage.getItem("gc-natal-excl")||"[]"))}catch(e){}
+const saveExcl=()=>{try{localStorage.setItem("gc-natal-excl",JSON.stringify([...excl]))}catch(e){}};
 $("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" pessoa (só eu)"}</option>`).join("");
 try{const s=JSON.parse(localStorage.getItem("gc-natal")||"null");if(s){$("n").value=s.n||""}else $("n").value=localStorage.getItem("gc-nome")||""}catch(e){}
 
@@ -173,7 +180,7 @@ const amiOf=r=>people(r).filter(x=>x.amigo);
 function renderAcomp(){
  const n=(+$("p").value||1)-1,box=$("acomp"),cur=[...box.querySelectorAll(".ac.extra")];
  while(cur.length>n)cur.pop().remove();
- for(let i=cur.length;i<n;i++){const d=document.createElement("div");d.className="ac extra";d.innerHTML=`<input type="text" class="acn" required maxlength="60" placeholder="Nome da ${i+2}ª pessoa" aria-label="Nome da ${i+2}ª pessoa"><label><input type="checkbox" class="aca"> Participa do amigo secreto 🎁</label>`;box.append(d)}
+ for(let i=cur.length;i<n;i++){const d=document.createElement("div");d.className="ac extra";d.innerHTML=`<input type="text" class="acn" required maxlength="60" placeholder="Nome da ${i+2}ª pessoa" aria-label="Nome da ${i+2}ª pessoa"><label><input type="checkbox" class="aca"> Participa do amigo secreto 🎁 (adultos)</label>`;box.append(d)}
 }
 $("p").addEventListener("change",renderAcomp);
 function render(){
@@ -231,12 +238,18 @@ $("rsvp").addEventListener("submit",async e=>{
 $("waBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(waText());status("Lista copiada.")}catch(e){status("Não consegui copiar. Use “enviar no WhatsApp”.")}});
 
 function amiNames(){
- const fromList=rows.flatMap(amiOf).map(x=>x.n.trim());
+ const fromList=rows.flatMap(amiOf).map(x=>x.n.trim()).filter(n=>!excl.has(n.toLowerCase()));
  const extra=$("extra").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
  const seen=new Set(),out=[];for(const n of fromList.concat(extra)){const k=n.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(n)}}return out;
 }
 function renderAmi(){
- const a=rows.flatMap(amiOf);$("amiN").textContent=a.length;
+ const a=rows.flatMap(amiOf);
+ if(ORG){
+  $("amiN").textContent=a.filter(x=>!excl.has(x.n.trim().toLowerCase())).length+" de "+a.length;
+  $("amiList").innerHTML=a.length?a.map(x=>{const k=x.n.trim().toLowerCase(),off=excl.has(k);return `<button type="button" class="chip tog${off?" off":""}" data-k="${esc(k)}" aria-pressed="${!off}">${off?"✕":"✓"} ${esc(x.n)}</button>`}).join(""):'<span class="empty" style="color:#f6dcc0">Ninguém ainda.</span>';
+  return;
+ }
+ $("amiN").textContent=a.length;
  $("amiList").innerHTML=a.length?a.map(x=>`<span class="chip">${esc(x.n)}</span>`).join(""):'<span class="empty" style="color:#f6dcc0">Ninguém ainda.</span>';
 }
 let draw=null;try{draw=JSON.parse(localStorage.getItem("gc-natal-sorteio")||"null")}catch(e){}
@@ -257,7 +270,11 @@ showDraw();
 });
 $("resCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(drawText());status("Resultado copiado.")}catch(e){status("Não consegui copiar.")}});
 $("resWa").addEventListener("click",()=>{location.href="https://wa.me/?text="+encodeURIComponent(drawText())});
-if(/[?&]org\b/.test(location.search)){$("orgDraw").hidden=false;$("pubnote").hidden=true}
+if(ORG){$("orgDraw").hidden=false;$("pubnote").hidden=true;$("orgHint").hidden=false;
+ $("amiList").addEventListener("click",e=>{const b=e.target.closest(".tog");if(!b)return;const k=b.dataset.k;excl.has(k)?excl.delete(k):excl.add(k);saveExcl();renderAmi()});
+ try{$("extra").value=localStorage.getItem("gc-natal-extra")||""}catch(e){}
+ $("extra").addEventListener("input",()=>{try{localStorage.setItem("gc-natal-extra",$("extra").value)}catch(e){}});
+ renderAmi();}
 showDraw();
 render();load();setInterval(load,15000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
