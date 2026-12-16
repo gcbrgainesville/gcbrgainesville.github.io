@@ -75,6 +75,13 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
 .tog{min-height:36px;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
 .tog.off{opacity:.55;text-decoration:line-through}
 .orghint{margin:6px 0 0;font-size:14px;color:#f6dcc0}
+.adm h2{font-size:20px}
+.pinrow{display:flex;gap:8px}.pinrow input{flex:1;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.pinrow button,.admr button{background:var(--g);color:#fff}
+.admr{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.admr .t{flex:1 1 100%;font-size:15px}.admr .t small{color:var(--mut)}
+.admr button{min-height:38px;font-size:14px}.admr .del{background:var(--r)}
+.editing .send{background:var(--g)}
 .pubnote{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px}
 .ami .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ami .row button{flex:1 1 140px;background:rgba(255,255,255,.16);color:#fff}
@@ -138,8 +145,8 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
   <div class="chips" id="amiList" style="margin-top:8px"><span class="empty" style="color:#f6dcc0">Ninguém ainda.</span></div>
   <p class="pubnote" id="pubnote">O sorteio dos números será feito na hora, na sexta. Para entrar, confirme sua presença acima e marque a caixinha do amigo secreto.</p>
   <div id="orgDraw" hidden>
-  <label class="f" for="extra">Mais alguém no dia? (um nome por linha, opcional)</label>
-  <textarea id="extra" placeholder="Ex.: Pedro"></textarea>
+  <label class="f" for="extraIn">Incluir alguém no amigo secreto</label>
+  <div class="pinrow"><input type="text" id="extraIn" maxlength="60" placeholder="Nome" autocomplete="off"><button type="button" id="extraAdd" style="background:var(--y);color:#1d1a00">+ Incluir</button></div>
   <button class="draw" type="button" id="drawBtn">🎲 Sortear números</button>
   <ol class="res" id="res" aria-live="polite"></ol>
   <div class="row" id="resAct" hidden><button type="button" id="resCopy">Copiar resultado</button><button type="button" id="resWa">Enviar no WhatsApp</button></div>
@@ -149,6 +156,11 @@ input[type=text],select{width:100%;min-height:46px;border:1.5px solid var(--line
  <section class="list" aria-labelledby="lt">
   <h2 id="lt">Quem vai e o que leva</h2>
   <div id="groups"><p class="empty">Carregando…</p></div>
+ </section>
+ <section class="box adm" id="adm" hidden aria-labelledby="admT">
+  <h2 id="admT">🔧 Organização: corrigir confirmações</h2>
+  <div id="pinBox"><p class="sub">Digite a senha de organizador (só uma vez neste celular).</p><div class="pinrow"><input type="password" id="pin" autocomplete="current-password" aria-label="Senha de organizador"><button type="button" id="pinOk">Entrar</button></div></div>
+  <div id="admList"></div>
  </section>
 
  <footer class="foot">
@@ -168,6 +180,8 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 let rows=[],live=false;
 const ORG=/[?&]org\b/.test(location.search);
 let excl=new Set();try{excl=new Set(JSON.parse(localStorage.getItem("gc-natal-excl")||"[]"))}catch(e){}
+let extras=[];try{extras=(localStorage.getItem("gc-natal-extra")||"").split(/\n/).map(x=>x.trim()).filter(Boolean)}catch(e){}
+const saveExtras=()=>{try{localStorage.setItem("gc-natal-extra",extras.join("\n"))}catch(e){}};
 const saveExcl=()=>{try{localStorage.setItem("gc-natal-excl",JSON.stringify([...excl]))}catch(e){}};
 $("p").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" pessoa (só eu)"}</option>`).join("");
 try{const s=JSON.parse(localStorage.getItem("gc-natal")||"null");if(s){$("n").value=s.n||""}else $("n").value=localStorage.getItem("gc-nome")||""}catch(e){}
@@ -184,7 +198,7 @@ function renderAcomp(){
 }
 $("p").addEventListener("change",renderAcomp);
 function render(){
- const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.reduce((a,r)=>a+amiOf(r).filter(x=>!(ORG&&excl.has(x.n.trim().toLowerCase()))).length,0);
+ const pes=rows.reduce((a,r)=>a+(r.pessoas||1),0),ami=rows.reduce((a,r)=>a+amiOf(r).filter(x=>!(ORG&&excl.has(x.n.trim().toLowerCase()))).length,0)+(ORG?extras.length:0);
  $("nPes").textContent=pes;$("nAmi").textContent=ami;
  if(!rows.length){$("groups").innerHTML=`<p class="empty">${live?"Ninguém confirmou ainda. Seja o primeiro!":"Carregando…"}</p>`;}
  else{
@@ -194,6 +208,7 @@ function render(){
  }
  $("waLink").href="https://wa.me/?text="+encodeURIComponent(waText());
  renderAmi();
+ renderAdm();
 }
 function waText(){
  let t="🎄 Confraternização de Natal – GC Brasileiro\n📅 Sexta, 18/12 · 🕢 19h30\n\n";
@@ -205,13 +220,44 @@ function waText(){
 function status(m){$("status").textContent=m}
 async function load(){
  try{
-  const r=await fetch(SB+"?select=name,pessoas,levar,amigo,acomp,created_at&order=created_at",{headers:H});
+  const r=await fetch(SB+"?select=id,name,pessoas,levar,amigo,acomp,created_at&order=created_at",{headers:H});
   if(!r.ok)throw 0;rows=await r.json();live=true;render();
   if($("status").textContent.startsWith("Não foi possível carregar"))status("");
  }catch(e){if(!live)status("Não foi possível carregar a lista agora. Recarregue a página em instantes.")}
 }
 $("items").addEventListener("input",e=>e.target.setCustomValidity(""));
 let lastIt=$("l");$("items").addEventListener("focusin",e=>{if(e.target.classList.contains("it"))lastIt=e.target});
+const RPC=SB.replace(/gc_natal_rsvp$/,"rpc/");
+let PIN="";try{PIN=localStorage.getItem("gc-admin-pin")||""}catch(e){}
+let pinOk=false,editingId=null;
+async function rpc(fn,args){const r=await fetch(RPC+fn,{method:"POST",headers:H,body:JSON.stringify(args)});if(!r.ok)throw 0;return r.json()}
+function renderAdm(){
+ if(!ORG)return;$("adm").hidden=false;$("pinBox").hidden=pinOk;
+ if(!pinOk){$("admList").innerHTML="";return}
+ $("admList").innerHTML=rows.length?rows.map(r=>`<div class="admr"><div class="t"><b>${esc(who(r))}</b> <small>· ${esc(parts(r.levar).join(", "))}${amiOf(r).length?" · 🎁 "+esc(amiOf(r).map(x=>x.n).join(", ")):""}</small></div><button type="button" data-ed="${esc(r.id)}">✎ Corrigir</button><button type="button" class="del" data-del="${esc(r.id)}">🗑 Apagar</button></div>`).join(""):'<p class="empty">Ninguém ainda.</p>';
+}
+async function checkPin(p){try{pinOk=await rpc("gc_admin_ok",{p_pin:p})===true}catch(e){pinOk=false}if(pinOk){PIN=p;try{localStorage.setItem("gc-admin-pin",p)}catch(e){}}renderAdm();return pinOk}
+function startEdit(r){
+ editingId=r.id;const f=$("rsvp");f.classList.add("editing");
+ $("p").value=String(Math.min(10,r.pessoas||1));renderAcomp();
+ $("n").value=r.name;$("a").checked=!!r.amigo;
+ const ac=people(r).slice(1);document.querySelectorAll("#acomp .ac.extra").forEach((d,k)=>{d.querySelector(".acn").value=ac[k]?.n||"";d.querySelector(".aca").checked=!!ac[k]?.amigo});
+ document.querySelectorAll(".it:not(#l)").forEach(x=>x.remove());const ps=parts(r.levar);$("l").value=ps[0]||"";for(const x of ps.slice(1)){addIt().value=x}
+ f.querySelector(".send").textContent="Salvar correção";
+ status(`Corrigindo a confirmação de ${r.name}. Altere o que precisar e toque em "Salvar correção".`);
+ f.scrollIntoView({behavior:"smooth"});
+}
+function endEdit(){editingId=null;$("rsvp").classList.remove("editing");$("rsvp").querySelector(".send").textContent="Confirmar presença"}
+if(ORG){
+ $("pinOk").addEventListener("click",async()=>{if(!(await checkPin($("pin").value.trim())))status("Senha incorreta.");else status("")});
+ $("admList").addEventListener("click",async e=>{
+  const ed=e.target.closest("[data-ed]");if(ed){const r=rows.find(x=>x.id===ed.dataset.ed);if(r)startEdit(r);return}
+  const d=e.target.closest("[data-del]");if(!d)return;
+  if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Tocar de novo para apagar";setTimeout(()=>{if(d.isConnected){d.dataset.sure="";d.textContent="🗑 Apagar"}},4000);return}
+  try{if(await rpc("gc_admin_delete",{p_table:"natal",p_id:d.dataset.del,p_pin:PIN})!==true)throw 0;status("Confirmação apagada.");load()}catch(err){status("Não foi possível apagar. Confira a senha.")}
+ });
+ if(PIN)checkPin(PIN);else renderAdm();
+}
 function addIt(){const i=document.createElement("input");i.type="text";i.className="it";i.maxLength=80;i.placeholder="Outro item (opcional)";i.setAttribute("aria-label","Outro item");$("items").append(i);i.focus();return i}
 $("more").addEventListener("click",addIt);
 document.querySelector(".sug").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;let l=[...document.querySelectorAll(".it")].find(x=>!x.value.trim());if(!l)l=addIt();l.value=b.dataset.s+": ";l.focus()});
@@ -229,7 +275,8 @@ $("rsvp").addEventListener("submit",async e=>{
   const r=await fetch(SB,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(row)});
   if(!r.ok)throw 0;
   try{localStorage.setItem("gc-natal",JSON.stringify({n:row.name}));localStorage.setItem("gc-nome",row.name)}catch(_){}
-  rows.push(row);render();e.target.reset();renderAcomp();document.querySelectorAll(".it:not(#l)").forEach(x=>x.remove());lastIt=$("l");$("n").value=row.name;
+  if(editingId){const old=editingId;endEdit();try{await rpc("gc_admin_delete",{p_table:"natal",p_id:old,p_pin:PIN})}catch(_){}}
+  rows.push(row);render();e.target.reset();load();renderAcomp();document.querySelectorAll(".it:not(#l)").forEach(x=>x.remove());lastIt=$("l");$("n").value=row.name;
   status(`Obrigado, ${row.name}! Sua presença está confirmada. 🎄`);
   $("lt").scrollIntoView({behavior:"smooth"});
  }catch(err){status("Não deu para salvar agora. Tente de novo em instantes.")}
@@ -239,14 +286,15 @@ $("waBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writ
 
 function amiNames(){
  const fromList=rows.flatMap(amiOf).map(x=>x.n.trim()).filter(n=>!excl.has(n.toLowerCase()));
- const extra=$("extra").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ const extra=extras.slice();
  const seen=new Set(),out=[];for(const n of fromList.concat(extra)){const k=n.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(n)}}return out;
 }
 function renderAmi(){
  const a=rows.flatMap(amiOf);
  if(ORG){
-  $("amiN").textContent=a.filter(x=>!excl.has(x.n.trim().toLowerCase())).length+" de "+a.length;
-  $("amiList").innerHTML=a.length?a.map(x=>{const k=x.n.trim().toLowerCase(),off=excl.has(k);return `<button type="button" class="chip tog${off?" off":""}" data-k="${esc(k)}" aria-pressed="${!off}">${off?"✕":"✓"} ${esc(x.n)}</button>`}).join(""):'<span class="empty" style="color:#f6dcc0">Ninguém ainda.</span>';
+  const inc=a.filter(x=>!excl.has(x.n.trim().toLowerCase())).length+extras.length;
+  $("amiN").textContent=inc+" de "+(a.length+extras.length);
+  $("amiList").innerHTML=(a.length||extras.length)?extras.map((n,k)=>`<button type="button" class="chip tog" data-x="${k}" aria-label="Tirar ${esc(n)} (incluído por você)">＋ ${esc(n)} ✕</button>`).join("")+a.map(x=>{const k=x.n.trim().toLowerCase(),off=excl.has(k);return `<button type="button" class="chip tog${off?" off":""}" data-k="${esc(k)}" aria-pressed="${!off}">${off?"✕":"✓"} ${esc(x.n)}</button>`}).join(""):'<span class="empty" style="color:#f6dcc0">Ninguém ainda.</span>';
   return;
  }
  $("amiN").textContent=a.length;
@@ -271,9 +319,9 @@ showDraw();
 $("resCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(drawText());status("Resultado copiado.")}catch(e){status("Não consegui copiar.")}});
 $("resWa").addEventListener("click",()=>{location.href="https://wa.me/?text="+encodeURIComponent(drawText())});
 if(ORG){$("orgDraw").hidden=false;$("pubnote").hidden=true;$("orgHint").hidden=false;
- $("amiList").addEventListener("click",e=>{const b=e.target.closest(".tog");if(!b)return;const k=b.dataset.k;excl.has(k)?excl.delete(k):excl.add(k);saveExcl();render()});
- try{$("extra").value=localStorage.getItem("gc-natal-extra")||""}catch(e){}
- $("extra").addEventListener("input",()=>{try{localStorage.setItem("gc-natal-extra",$("extra").value)}catch(e){}});
+ $("amiList").addEventListener("click",e=>{const b=e.target.closest(".tog");if(!b)return;if(b.dataset.x!==undefined){extras.splice(+b.dataset.x,1);saveExtras();render();return}const k=b.dataset.k;excl.has(k)?excl.delete(k):excl.add(k);saveExcl();render()});
+ const addExtra=()=>{const n=$("extraIn").value.trim().slice(0,60);if(!n)return;if(![...extras,...rows.flatMap(amiOf).map(x=>x.n)].some(x=>x.trim().toLowerCase()===n.toLowerCase()))extras.push(n);saveExtras();$("extraIn").value="";render();$("extraIn").focus()};
+ $("extraAdd").addEventListener("click",addExtra);$("extraIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addExtra()}});
  renderAmi();}
 showDraw();
 render();load();setInterval(load,15000);
