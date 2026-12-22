@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noite de Pijamas: Um Natal com Jesus – GC Brasileiro</title>
+<meta name="description" content="Noite de Pijamas do GC Brasileiro: sexta-feira, 25/12, às 7:30 PM. Cantata de Natal, momento de compartilhamento do Advento e guloseimas. Confirme presença e diga o que vai levar.">
+<meta property="og:title" content="Noite de Pijamas: Um Natal com Jesus – GC Brasileiro">
+<meta property="og:description" content="Sexta, 25/12, 7:30 PM. Venha de pijama! Confirme presença e diga qual guloseima vai levar.">
+<meta property="og:image" content="https://gcbrgainesville.github.io/noite-de-pijamas/flyer.jpg">
+<meta property="og:url" content="https://gcbrgainesville.github.io/noite-de-pijamas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#1a0e0c);--ink:light-dark(#22150f,#f6ece2);--mut:light-dark(#6e5a4e,#c2ada0);--card:light-dark(#fff,#2a1714);--line:light-dark(#ecdccc,#4a2a24);--r:#9e1b22;--rd:#6d0f15;--g:#1f5a32;--y:#e7b649;--chip:light-dark(#fdebd0,#46301a);--ok:light-dark(#1f5a32,#6fd29a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:0;padding:0 16px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.hero{background:linear-gradient(180deg,#3a1210,#6d0f15);color:#fff4e6;padding:20px 0 30px;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(45deg,#9e1b22 0 12px,#fff4e6 12px 24px)}
+.flyer{width:100%;height:auto;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.5);display:block}
+.when{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px 0 14px}
+.when span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(0,0,0,.25);border-radius:16px;padding:12px 16px}
+.stat b{font:900 30px Montserrat,sans-serif;color:var(--y);display:block}
+.stat span{font-size:14px;color:#f0dccb}
+.status{margin:22px 0 0;padding:12px 16px;border-radius:12px;background:var(--chip);border:1px solid var(--line);font-size:15px}
+.status:empty{display:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:24px 0}
+.box h2{font-size:24px;font-weight:800;margin-bottom:4px}
+.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+.prog{display:grid;gap:10px;margin:12px 0 0}
+.prog div{display:flex;gap:12px;align-items:flex-start}
+.prog i{font-style:normal;font-size:24px;line-height:1.2}
+.prog p{margin:0;font-size:15px}
+label.f{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+input[type=text],input[type=password],select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.ac+.ac{margin-top:8px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{min-height:40px;border-radius:999px;background:var(--chip);color:var(--ink);font-size:15px;padding:0 14px;border:2px solid transparent}
+.pick[aria-pressed=true]{background:var(--r);color:#fff;border-color:var(--rd)}
+.pick small{font-weight:400;opacity:.8}
+.it+.it{margin-top:8px}
+.more{margin-top:8px;min-height:38px;background:transparent;color:var(--ok);border:1.5px dashed var(--line);width:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;padding:12px;border-radius:12px;background:var(--chip);cursor:pointer;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--r)}
+.send{width:100%;margin-top:16px;background:var(--r);color:#fff;font-size:17px;min-height:50px}
+.editing .send{background:var(--g)}
+.list h2{font-size:24px;font-weight:800;margin:30px 0 10px}
+.sugl{display:grid;gap:8px}
+.srow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.srow b{flex:1 1 auto;font-size:16px}
+.srow.has{box-shadow:inset 5px 0 0 var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.chip small{font-weight:400;color:var(--mut)}
+.empty{color:var(--mut);font-style:italic;font-size:14px}
+.grp{margin:16px 0}
+.grp h3{font-size:16px;font-weight:800;margin-bottom:8px}
+.adm h2{font-size:20px}
+.pinrow{display:flex;gap:8px}.pinrow input{flex:1}
+.pinrow button,.admr button{background:var(--g);color:#fff}
+.admr{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.admr .t{flex:1 1 100%;font-size:15px}.admr .t small{color:var(--mut)}
+.admr button{min-height:38px;font-size:14px}.admr .del{background:var(--r)}
+.foot{border-top:1px solid var(--line);margin:36px 0 0;padding:20px 0 40px;color:var(--mut);font-size:15px}
+.foot a.home{color:var(--ok);font-weight:700}
+.org{display:flex;gap:14px;align-items:center;margin-top:22px;font-size:12px;opacity:.55}
+.org button,.org a{min-height:32px;padding:0 6px;background:transparent;color:var(--mut);font:inherit;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <h1 class="sr">Noite de Pijamas: Um Natal com Jesus – GC Brasileiro</h1>
+  <img class="flyer" src="flyer.jpg" width="900" height="985" alt="Flyer da Noite de Pijamas do GC de Brasileiros: Um Natal com Jesus. Cantata de Natal com músicas especiais e uma reflexão sobre o Advento. Nesta sexta-feira, 7:30 PM. Momento especial de compartilhamento: cada pessoa ou família pode trazer um Advento de Natal. Venha com pijama temático e traga suas guloseimas favoritas.">
+  <div class="when"><span>Sexta, 25/12</span><span>7:30 PM</span><span>🎅 Pijama temático</span></div>
+  <div class="stats" aria-live="polite">
+   <div class="stat"><b id="nPes">0</b><span>pessoas confirmadas</span></div>
+   <div class="stat"><b id="nAdv">0</b><span>vão trazer um Advento</span></div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="status" id="status" role="status"></div>
+
+ <section class="box" aria-labelledby="pt">
+  <h2 id="pt">Como vai ser 🎄</h2>
+  <div class="prog">
+   <div><i>🎶</i><p><strong>Cantata de Natal:</strong> músicas especiais e uma reflexão sobre o Advento e o nascimento de Jesus.</p></div>
+   <div><i>📖</i><p><strong>Momento de compartilhamento:</strong> cada pessoa ou família pode trazer um Advento para compartilhar (uma passagem bíblica, reflexão, história, experiência ou mensagem curta sobre o nascimento de Jesus).</p></div>
+   <div><i>🎅</i><p><strong>Venha de pijama temático</strong> e traga suas guloseimas favoritas!</p></div>
+  </div>
+ </section>
+
+ <form class="box" id="rsvp">
+  <h2>Confirme sua presença</h2>
+  <p class="sub">Leva menos de um minuto. Seu nome aparece na lista abaixo.</p>
+  <label class="f" for="p">Quantas pessoas, contando com você?</label>
+  <select id="p"></select>
+  <label class="f" for="n">Nome de cada pessoa</label>
+  <div id="acomp"><div class="ac"><input type="text" id="n" required maxlength="60" autocomplete="name" placeholder="Seu nome"></div></div>
+  <label class="f" id="pkL">O que você vai levar? Toque nas sugestões</label>
+  <div class="picks" id="picks" role="group" aria-labelledby="pkL"></div>
+  <label class="f" for="l">Ou escreva outra guloseima (opcional)</label>
+  <div id="items"><input type="text" class="it" id="l" maxlength="80" placeholder="Ex.: torta de nozes"></div>
+  <button type="button" class="more" id="more">+ Adicionar outra</button>
+  <label class="chk"><input type="checkbox" id="adv"><span><strong>Vamos trazer um Advento para compartilhar 📖</strong><br>Uma passagem, reflexão, história ou experiência curta sobre o nascimento de Jesus.</span></label>
+  <button class="send" type="submit">Confirmar presença</button>
+ </form>
+
+ <section class="list" aria-labelledby="st">
+  <h2 id="st">Lista de sugestões</h2>
+  <p class="sub">São só ideias: cada um escolhe o que quiser levar.</p>
+  <div class="sugl" id="sugl"></div>
+  <div class="grp" id="outros"></div>
+ </section>
+
+ <section class="list" aria-labelledby="lt">
+  <h2 id="lt">Quem vai</h2>
+  <div class="chips" id="quem"><span class="empty">Carregando…</span></div>
+ </section>
+
+ <section class="box adm" id="adm" hidden aria-labelledby="admT">
+  <h2 id="admT">🔧 Organização: corrigir confirmações</h2>
+  <div id="pinBox"><p class="sub">Digite a senha de organizador (só uma vez neste celular).</p><div class="pinrow"><input type="password" id="pin" autocomplete="current-password" aria-label="Senha de organizador"><button type="button" id="pinOk">Entrar</button></div></div>
+  <div id="admList"></div>
+ </section>
+
+ <footer class="foot">
+  <p>Venha celebrar conosco a chegada de Jesus! ❤️</p>
+  <p><a class="home" href="../">← Outros eventos do GC</a></p>
+  <div class="org"><span>Organização:</span><button id="waBtn" type="button">copiar lista</button><a id="waLink" href="https://wa.me/">enviar no WhatsApp</a></div>
+ </footer>
+</main>
+
+<script>
+{
+const SUG=["Chocolate quente","Biscoitos natalinos","Panetone","Chocotone","Rabanada","Brigadeiro","Bolo de Natal","Pipoca","Marshmallow","Frutas","Leite e chantilly","Copos e guardanapos"];
+const SB="https://sbzymitksjcmjmfsytqh.supabase.co/rest/v1/gc_pijama_rsvp",RPC="https://sbzymitksjcmjmfsytqh.supabase.co/rest/v1/rpc/",KEY="sb_publishable_eKknvOpxddzdb_RzdlFogw_RpxUYKX9";
+const H={apikey:KEY,"Content-Type":"application/json"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ORG=/[?&]org\b/.test(location.search);
+const parts=t=>String(t||"").split(" | ").map(x=>x.trim()).filter(Boolean);
+const people=r=>[r.name].concat((Array.isArray(r.acomp)?r.acomp:[]).map(a=>String(a.n||"")).filter(Boolean));
+const who=r=>{const ns=people(r);return ns.length>1?ns.slice(0,-1).join(", ")+" e "+ns.at(-1):ns[0]};
+const norm=s=>s.trim().toLowerCase();
+let rows=[],live=false,picked=new Set(),editingId=null,pinOk=false,PIN="";
+try{PIN=localStorage.getItem("gc-admin-pin")||""}catch(e){}
+
+$("p").innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1}${i?" pessoas":" pessoa (só eu)"}</option>`).join("");
+try{$("n").value=localStorage.getItem("gc-nome")||""}catch(e){}
+function renderAcomp(){
+ const n=(+$("p").value||1)-1,box=$("acomp"),cur=[...box.querySelectorAll(".ac.extra")];
+ while(cur.length>n)cur.pop().remove();
+ for(let i=cur.length;i<n;i++){const d=document.createElement("div");d.className="ac extra";d.innerHTML=`<input type="text" class="acn" required maxlength="60" placeholder="Nome da ${i+2}ª pessoa" aria-label="Nome da ${i+2}ª pessoa">`;box.append(d)}
+}
+$("p").addEventListener("change",renderAcomp);
+function addIt(){const i=document.createElement("input");i.type="text";i.className="it";i.maxLength=80;i.placeholder="Outra guloseima (opcional)";i.setAttribute("aria-label","Outra guloseima");$("items").append(i);i.focus();return i}
+$("more").addEventListener("click",addIt);
+
+function bringers(item){return rows.filter(r=>parts(r.levar).some(x=>norm(x)===norm(item))).map(r=>r.name)}
+function renderPicks(){
+ $("picks").innerHTML=SUG.map(s=>{const c=bringers(s).length;return `<button type="button" class="pick" data-s="${esc(s)}" aria-pressed="${picked.has(s)}">${esc(s)}${c?` <small>· ${c} já leva${c>1?"m":""}</small>`:""}</button>`}).join("");
+}
+$("picks").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const s=b.dataset.s;picked.has(s)?picked.delete(s):picked.add(s);renderPicks()});
+
+function render(){
+ $("nPes").textContent=rows.reduce((a,r)=>a+(r.pessoas||1),0);
+ $("nAdv").textContent=rows.filter(r=>r.advento).length;
+ $("sugl").innerHTML=SUG.map(s=>{const b=bringers(s);return `<div class="srow${b.length?" has":""}"><b>${esc(s)}</b>${b.length?`<span class="chips">${b.map(n=>`<span class="chip">${esc(n)}</span>`).join("")}</span>`:'<span class="empty">ainda ninguém</span>'}</div>`}).join("");
+ const sset=new Set(SUG.map(norm)),out=[];
+ for(const r of rows)for(const x of parts(r.levar))if(!sset.has(norm(x)))out.push([x,r.name]);
+ $("outros").innerHTML=out.length?`<h3>✨ Outras gostosuras</h3><div class="chips">${out.map(([x,n])=>`<span class="chip">${esc(x)} <small>· ${esc(n)}</small></span>`).join("")}</div>`:"";
+ $("quem").innerHTML=rows.length?rows.map(r=>`<span class="chip">${esc(who(r))}${r.advento?" 📖":""}</span>`).join(""):`<span class="empty">${live?"Ninguém confirmou ainda. Seja o primeiro!":"Carregando…"}</span>`;
+ if(!$("rsvp").contains(document.activeElement))renderPicks();
+ $("waLink").href="https://wa.me/?text="+encodeURIComponent(waText());
+ renderAdm();
+}
+function waText(){
+ let t="🎅 Noite de Pijamas: Um Natal com Jesus – GC Brasileiro\n📅 Sexta, 25/12 · 🕢 7:30 PM\n\n";
+ rows.forEach((r,i)=>{t+=`${i+1}. ${who(r)} – ${parts(r.levar).join(", ")}${r.advento?" 📖":""}\n`});
+ t+=`\n👥 ${rows.reduce((a,r)=>a+(r.pessoas||1),0)} pessoas · 📖 ${rows.filter(r=>r.advento).length} Adventos\n\nConfirme sua presença e diga o que vai levar:\nhttps://gcbrgainesville.github.io/noite-de-pijamas/`;
+ return t;
+}
+function status(m){$("status").textContent=m}
+async function load(){
+ try{const r=await fetch(SB+"?select=id,name,pessoas,levar,acomp,advento,created_at&order=created_at",{headers:H});if(!r.ok)throw 0;rows=await r.json();live=true;render();if($("status").textContent.startsWith("Não foi possível carregar"))status("")}
+ catch(e){if(!live)status("Não foi possível carregar a lista agora. Recarregue a página em instantes.")}
+}
+async function rpc(fn,args){const r=await fetch(RPC+fn,{method:"POST",headers:H,body:JSON.stringify(args)});if(!r.ok)throw 0;return r.json()}
+
+$("rsvp").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const its=[...picked,...[...document.querySelectorAll(".it")].map(l=>l.value.trim().replace(/\s*\|\s*/g," / ")).filter(Boolean)];
+ if(!its.length){status("Escolha uma sugestão ou escreva o que vai levar.");$("picks").scrollIntoView({behavior:"smooth",block:"center"});return}
+ const row={name:$("n").value.trim().slice(0,60),pessoas:+$("p").value||1,levar:its.join(" | ").slice(0,400),advento:$("adv").checked,acomp:[...document.querySelectorAll("#acomp .acn")].map(x=>({n:x.value.trim().slice(0,60)})).filter(a=>a.n)};
+ if(!row.name)return;
+ const btn=e.target.querySelector(".send");btn.disabled=true;
+ try{
+  const r=await fetch(SB,{method:"POST",headers:{...H,Prefer:"return=minimal"},body:JSON.stringify(row)});if(!r.ok)throw 0;
+  if(editingId){const old=editingId;endEdit();try{await rpc("gc_admin_delete",{p_table:"pijama",p_id:old,p_pin:PIN})}catch(_){}}
+  else{try{localStorage.setItem("gc-nome",row.name)}catch(_){}}
+  e.target.reset();picked.clear();renderAcomp();document.querySelectorAll(".it:not(#l)").forEach(x=>x.remove());
+  rows.push(row);document.activeElement&&document.activeElement.blur();render();load();
+  status(`Obrigado, ${row.name}! Presença confirmada. Até sexta! 🎄`);
+  $("st").scrollIntoView({behavior:"smooth"});
+ }catch(err){status("Não deu para salvar agora. Tente de novo em instantes.")}
+ btn.disabled=false;
+});
+
+function renderAdm(){
+ if(!ORG)return;$("adm").hidden=false;$("pinBox").hidden=pinOk;
+ if(!pinOk){$("admList").innerHTML="";return}
+ $("admList").innerHTML=rows.length?rows.map(r=>`<div class="admr"><div class="t"><b>${esc(who(r))}</b> <small>· ${esc(parts(r.levar).join(", "))}${r.advento?" · 📖":""}</small></div><button type="button" data-ed="${esc(r.id)}">✎ Corrigir</button><button type="button" class="del" data-del="${esc(r.id)}">🗑 Apagar</button></div>`).join(""):'<p class="empty">Ninguém ainda.</p>';
+}
+async function checkPin(p){try{pinOk=await rpc("gc_admin_ok",{p_pin:p})===true}catch(e){pinOk=false}if(pinOk){PIN=p;try{localStorage.setItem("gc-admin-pin",p)}catch(e){}}renderAdm();return pinOk}
+function startEdit(r){
+ editingId=r.id;$("rsvp").classList.add("editing");
+ $("p").value=String(Math.min(12,r.pessoas||1));renderAcomp();$("n").value=r.name;
+ const ac=people(r).slice(1);document.querySelectorAll("#acomp .acn").forEach((x,k)=>{x.value=ac[k]||""});
+ picked=new Set(parts(r.levar).filter(x=>SUG.some(s=>norm(s)===norm(x))).map(x=>SUG.find(s=>norm(s)===norm(x))));renderPicks();
+ const other=parts(r.levar).filter(x=>!SUG.some(s=>norm(s)===norm(x)));
+ document.querySelectorAll(".it:not(#l)").forEach(x=>x.remove());$("l").value=other[0]||"";for(const x of other.slice(1))addIt().value=x;
+ $("adv").checked=!!r.advento;
+ $("rsvp").querySelector(".send").textContent="Salvar correção";
+ status(`Corrigindo a confirmação de ${r.name}. Altere o que precisar e toque em "Salvar correção".`);
+ $("rsvp").scrollIntoView({behavior:"smooth"});
+}
+function endEdit(){editingId=null;$("rsvp").classList.remove("editing");$("rsvp").querySelector(".send").textContent="Confirmar presença"}
+if(ORG){
+ $("pinOk").addEventListener("click",async()=>{status((await checkPin($("pin").value.trim()))?"":"Senha incorreta.")});
+ $("admList").addEventListener("click",async e=>{
+  const ed=e.target.closest("[data-ed]");if(ed){const r=rows.find(x=>x.id===ed.dataset.ed);if(r)startEdit(r);return}
+  const d=e.target.closest("[data-del]");if(!d)return;
+  if(d.dataset.sure!=="1"){d.dataset.sure="1";d.textContent="Tocar de novo para apagar";setTimeout(()=>{if(d.isConnected){d.dataset.sure="";d.textContent="🗑 Apagar"}},4000);return}
+  try{if(await rpc("gc_admin_delete",{p_table:"pijama",p_id:d.dataset.del,p_pin:PIN})!==true)throw 0;status("Confirmação apagada.");load()}catch(err){status("Não foi possível apagar. Confira a senha.")}
+ });
+ if(PIN)checkPin(PIN);
+}
+$("waBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(waText());status("Lista copiada.")}catch(e){status("Não consegui copiar. Use “enviar no WhatsApp”.")}});
+render();load();setInterval(()=>{if(!$("rsvp").contains(document.activeElement))load()},15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+}
+</script>
+</body>
+</html>
